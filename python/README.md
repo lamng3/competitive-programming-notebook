@@ -58,13 +58,8 @@ Every file has tests: `cpunit --list` shows them, and `cpunit <name> --py` runs 
 
 - [strings/rolling_hash/RollingHash.py](strings/rolling_hash/RollingHash.py)
 - [strings/trie/Trie.py](strings/trie/Trie.py), [strings/trie/FileSystem.py](strings/trie/FileSystem.py)
-- [strings/trie/AdaptiveRadixTrie.py](strings/trie/AdaptiveRadixTrie.py), [strings/trie/ART.py](strings/trie/ART.py), [strings/trie/ARTIterator.py](strings/trie/ARTIterator.py): adaptive radix trie, with an iterator that starts from a given word
-- [strings/trie/PersistentTrie.py](strings/trie/PersistentTrie.py), [strings/trie/PersistentART.py](strings/trie/PersistentART.py): persistent versions that copy the changed path and share the rest
+- [strings/trie/PersistentTrie.py](strings/trie/PersistentTrie.py): a persistent trie that copies the changed path and shares the rest
 
 ## Databases
 
-- [databases/data_structures/BloomFilter.py](databases/data_structures/BloomFilter.py)
-- [databases/data_structures/CountMinSketch.py](databases/data_structures/CountMinSketch.py)
-- [databases/data_structures/CuckooFilter.py](databases/data_structures/CuckooFilter.py)
-- [databases/data_structures/Skiplist.py](databases/data_structures/Skiplist.py)
-- [databases/data_structures/utils/hash.py](databases/data_structures/utils/hash.py)
+The Bloom and cuckoo filters, the count-min sketch, the skip list, the quadtree, and the adaptive radix trees moved to the [systems notebook](https://github.com/lamng3/systems-notebook).

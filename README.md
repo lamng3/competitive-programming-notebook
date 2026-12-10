@@ -32,10 +32,6 @@ cpbuild A                # sanitizers, warnings, and dbg(...) on
 cpdiff A --init          # A_brute.cpp and A_gen.cpp to fill in
 cpdiff A -n 1000         # stress test A.cpp against the brute force
 
-cppar hillis_steele_scan # time a parallel algorithm against a sequential one
-cpnew play parlay        # play.cpp, an empty file with ParlayLib to try things in
-cppar play.cpp           # build it with ParlayLib and run it
-
 cpgen 930                # fetch a LeetCode problem into a C++ stub
 cptest 930               # run it against LeetCode's examples
 ```
@@ -47,37 +43,32 @@ cptest 930               # run it against LeetCode's examples
 | Area | Contents |
 |:--|:--|
 | Contest solutions | **187**: LeetCode 123, Codeforces 50, USACO 7, OI 3, AtCoder 2, ICPC 2 |
-| C++ notebook | **30** snippets: data structures, databases, graphs, math, strings, trees |
-| Python notebook | **37** paste-ready snippets in the same categories |
-| Unit tests | **45** across the C++ and Python libraries, run with `cpunit` |
+| C++ notebook | **20** snippets: data structures, graphs, math, strings, trees |
+| Python notebook | **29** paste-ready snippets in the same categories |
+| Unit tests | **32** across the C++ and Python libraries, run with `cpunit` |
 | Interview problems | **13**, each with C++, Python, and tests |
-| Templates | `contest`, `leetcode`, `minimal`, `oi`, `parlay`, plus `gen` for random tests |
+| Templates | `contest`, `leetcode`, `minimal`, `oi`, plus `gen` for random tests |
 | LeetCode map | **140** handpicked problems for the USACO Guide's Platinum and Advanced modules, in [`contests/leetcode`](contests/leetcode) |
 
 <sub>Counted from the files in this repository</sub>
 
 </div>
 
-`notebook/databases/` holds the structures behind real storage systems: a
-Bloom filter, a count-min sketch, a cuckoo filter, a skip list, and eviction
-policies.
-
-`notebook/parallel/` holds parallel algorithms written with
-[ParlayLib](https://github.com/cmuparlay/parlaylib), one folder per problem and
-one file per algorithm, checked and timed by `cppar`. Prefix sums comes first,
-with Hillis and Steele's scan and Blelloch's to write; see
-[its README](notebook/parallel/README.md).
+Databases, parallel algorithms, and other systems topics live in the
+[systems notebook](https://github.com/lamng3/systems-notebook): the Bloom and
+cuckoo filters, the count-min sketch, the skip list, the cache eviction
+policies, and the ParlayLib programs that used to be in `notebook/`.
 
 <details>
 <summary><b>Repository layout</b></summary>
 
 ```text
-templates/    contest, leetcode, minimal, oi, and parlay starters; gen for cpdiff generators
-notebook/     C++ snippets to paste or include; databases/ for storage structures, parallel/ for parallel algorithms
+templates/    contest, leetcode, minimal, and oi starters; gen for cpdiff generators
+notebook/     C++ snippets to paste or include
 python/       paste-ready Python snippets, same categories as notebook/
 contests/     solutions by platform: leetcode, codeforces, atcoder, usaco, oi, icpc
 interviews/   interview problems, one folder per question, each with C++, Python, and tests
-tools/        cpnew, cpgen, cptest, cpunit, cpdiff, cppar, cpsnip
+tools/        cpnew, cpgen, cptest, cpunit, cpdiff, cpsnip
 ```
 
 </details>
@@ -115,7 +106,7 @@ void solve() {
 <details>
 <summary><b><code>cpnew &lt;file&gt; [template]</code>: start a solution from a template</b></summary>
 
-Copies a template into a new `.cpp` file in the current directory, or at the path you pass. It always loads templates from this repository, whatever directory you run it from. With no template argument it uses `templates/contest.cpp`; the others are `leetcode`, `minimal`, `oi`, and `parlay`, an empty file with ParlayLib included, to run with `cppar`.
+Copies a template into a new `.cpp` file in the current directory, or at the path you pass. It always loads templates from this repository, whatever directory you run it from. With no template argument it uses `templates/contest.cpp`; the others are `leetcode`, `minimal`, and `oi`.
 
 ```
 cpnew A                              # ./A.cpp from templates/contest.cpp
@@ -234,30 +225,14 @@ saved to .cpdiff/A/fail.in, fail.ans, fail.out; replay with --seed 500621391 -n 
 </details>
 
 <details>
-<summary><b><code>cppar &lt;name&gt; [--check] [--lg L] [--threads P ...]</code>: check and time parallel algorithms</b></summary>
-
-Builds a file in `notebook/parallel/` with [ParlayLib](https://github.com/cmuparlay/parlaylib) and runs it on 1, 2, 4, ... threads. Every function the file times with `parbench::run` is checked against the first, and the results print as tables. See [`notebook/parallel/`](notebook/parallel/README.md).
-
-```
-cppar hillis_steele_scan              # times and speedups on 1 to 12 threads
-cppar hillis_steele_scan --check      # compile errors, crashes, or pass/fail on sizes 0 to 2^20
-cppar prefix_sums                     # every file in notebook/parallel/prefix_sums/
-cppar play.cpp                        # any file; one without parbench::run just runs
-cppar --new prefix_sums/blocked_scan  # a new file from the template, from any folder
-cppar --new blocked_scan              # the same, run from inside notebook/parallel/prefix_sums/
-```
-
-</details>
-
-<details>
 <summary><b><code>cpunit &lt;name&gt; [--cpp|--py]</code>: run a library unit test</b></summary>
 
 Finds `notebook/**/tests/<name>_test.cpp` and `python/**/tests/test_<name>.py`, builds C++ with sanitizers, runs Python with `unittest`, and exits nonzero on failure.
 
 ```
 cpunit --list              # every test that can be run
-cpunit bloomfilter         # C++ and Python tests for bloomfilter
-cpunit bloomfilter --py    # only the Python one
+cpunit srd                 # C++ and Python tests for square root decomposition
+cpunit srd --py            # only the Python one
 ```
 
 </details>
@@ -301,9 +276,6 @@ cptest() {
 }
 cpunit() {
     python3 "$CP_ROOT/tools/cpunit.py" "$@"
-}
-cppar() {
-    python3 "$CP_ROOT/tools/cppar.py" "$@"
 }
 cpsnip() {
     python3 "$CP_ROOT/tools/cpsnip.py" "$@"
