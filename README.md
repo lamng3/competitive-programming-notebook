@@ -54,11 +54,6 @@ cptest 930               # run it against LeetCode's examples
 
 </div>
 
-Databases, parallel algorithms, and other systems topics live in the
-[systems notebook](https://github.com/lamng3/systems-notebook): the Bloom and
-cuckoo filters, the count-min sketch, the skip list, the cache eviction
-policies, and the ParlayLib programs that used to be in `notebook/`.
-
 <details>
 <summary><b>Repository layout</b></summary>
 

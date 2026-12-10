@@ -59,7 +59,3 @@ Every file has tests: `cpunit --list` shows them, and `cpunit <name> --py` runs 
 - [strings/rolling_hash/RollingHash.py](strings/rolling_hash/RollingHash.py)
 - [strings/trie/Trie.py](strings/trie/Trie.py), [strings/trie/FileSystem.py](strings/trie/FileSystem.py)
 - [strings/trie/PersistentTrie.py](strings/trie/PersistentTrie.py): a persistent trie that copies the changed path and shares the rest
-
-## Databases
-
-The Bloom and cuckoo filters, the count-min sketch, the skip list, the quadtree, and the adaptive radix trees moved to the [systems notebook](https://github.com/lamng3/systems-notebook).
